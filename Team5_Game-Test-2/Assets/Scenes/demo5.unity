@@ -3940,6 +3940,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFarmToolController
   farmTileController: {fileID: 1739827722}
+  farmActionSFX: {fileID: 0}
 --- !u!1 &188886697
 GameObject:
   m_ObjectHideFlags: 0
@@ -126701,8 +126702,8 @@ MonoBehaviour:
   followX: 1
   followY: 1
   useBounds: 1
-  minBounds: {x: -14, y: -9}
-  maxBounds: {x: 14, y: 10}
+  minBounds: {x: -56, y: -56}
+  maxBounds: {x: 94, y: 18}
   includeCameraViewport: 1
   forceOrthographic: 1
   orthographicSize: 6
@@ -372795,6 +372796,10 @@ MonoBehaviour:
   farmSoilTilemap: {fileID: 0}
   tilledTile: {fileID: 11400000, guid: 485298303be5a4b49a8687452d2c1b68, type: 2}
   wateredTile: {fileID: 11400000, guid: 2951212a07d9ab94b82cbaa45721a9d8, type: 2}
+  restrictToFarmPlot: 1
+  farmPlotOriginCell: {x: -5, y: -4, z: 0}
+  farmPlotWidth: 10
+  farmPlotHeight: 5
   cropParent: {fileID: 0}
   cropSortingOrder: 3
   cropVisualScale: 0.1
@@ -372849,6 +372854,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0f1a2b3c4d5e67890123456789abc104, type: 2}
   - {fileID: 11400000, guid: 0f1a2b3c4d5e67890123456789abc105, type: 2}
   - {fileID: 11400000, guid: 0f1a2b3c4d5e67890123456789abc106, type: 2}
+  animalCatalog: []
   currencyUIPrefab: {fileID: 7030180513843089321, guid: 3abff23666b38e046a93561c53b42dab, type: 3}
   coinText: {fileID: 0}
 --- !u!1001 &1748141591
@@ -488200,6 +488206,20 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c340c22e59b94c11b64fe087b88df30c, type: 2}
   - {fileID: 11400000, guid: d450d33f6ac04d22b75af198c99e041d, type: 2}
   produce: []
+  animalPrefabs: []
+  dragonPrefabs:
+  - {fileID: 2807763752485752277, guid: db4d16ecad58e2a4c96b8682ff5492b6, type: 3}
+  - {fileID: 7276640619303666049, guid: 751e2b3e2c77cd54884c5e365ba9a1f9, type: 3}
+  - {fileID: 6722536972348679319, guid: cf017a59269871147abf4fc36a504752, type: 3}
+  - {fileID: 234862597026909629, guid: 589ebaaedcaf5e349a225a9566537376, type: 3}
+  dummyPrefabs:
+  - {fileID: 6813374509379493490, guid: 972238aee8bd26a4e850e607ef7bf1fa, type: 3}
+  spawnPoint: {fileID: 0}
+  spawnOffset: 1.5
+  monsterPrefabs: []
+  monsterSpawner: {fileID: 0}
+  monsterSpawnDistance: 4
+  animalItems: []
 --- !u!114 &2100000200
 MonoBehaviour:
   m_ObjectHideFlags: 0

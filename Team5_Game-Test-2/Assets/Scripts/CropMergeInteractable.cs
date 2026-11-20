@@ -3,29 +3,31 @@ using UnityEngine;
 
 public class CropMergeInteractable : MonoBehaviour
 {
-    [Header("Crop Merge UI")]
     [SerializeField] private GameObject mergePanel;
 
     private bool playerInRange;
 
-    private void Start()
+    void Start()
     {
         if (mergePanel != null)
             mergePanel.SetActive(false);
+        else
+            Debug.LogError("Chua gan Merge Panel!");
     }
 
-    private void Update()
+    void Update()
     {
-        if (playerInRange && Input.GetKeyDown(KeyCode.E))
+        if (playerInRange &&
+            Input.GetKeyDown(KeyCode.E))
         {
             if (mergePanel != null)
             {
                 bool isOpen = mergePanel.activeSelf;
                 mergePanel.SetActive(!isOpen);
+                Debug.Log("CropMerge UI: " + !isOpen);
             }
         }
 
-        // Đóng giao diện bằng ESC
         if (mergePanel != null &&
             mergePanel.activeSelf &&
             Input.GetKeyDown(KeyCode.Escape))
@@ -34,13 +36,16 @@ public class CropMergeInteractable : MonoBehaviour
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
+        {
             playerInRange = true;
+            Debug.Log("Player vao vung CropMerge");
+        }
     }
 
-    private void OnTriggerExit2D(Collider2D other)
+    void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {

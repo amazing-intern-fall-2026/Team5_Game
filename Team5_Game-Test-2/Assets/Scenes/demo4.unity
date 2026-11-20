@@ -120524,8 +120524,8 @@ MonoBehaviour:
   followX: 1
   followY: 1
   useBounds: 1
-  minBounds: {x: -14, y: -9}
-  maxBounds: {x: 14, y: 10}
+  minBounds: {x: -57, y: -56}
+  maxBounds: {x: 95, y: 20}
   includeCameraViewport: 1
   forceOrthographic: 1
   orthographicSize: 6

@@ -17,6 +17,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/demo3.unity
     guid: edd6bfc7e7a7026439b4d8bb79c1bc66
+  - enabled: 1
+    path: Assets/Scenes/demo4.unity
+    guid: 7197a510a429c614f8267363240409a1
+  - enabled: 1
+    path: Assets/Scenes/demo5.unity
+    guid: 4a83182212b594a4582f2ad322f66ab3
+  - enabled: 1
+    path: Assets/Scenes/demo6.unity
+    guid: 478983954b2f07044b22e1e3394fd539
+  - enabled: 1
+    path: Assets/Scenes/demo7.unity
+    guid: d8f3437dffa054d4eb7e427f366cecf7
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -540,7 +540,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63547562c27195f4eba2ea69717c2d92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFarmToolController
-  farmTileController: {fileID: 1739827722}
+  farmTileController: {fileID: 0}
   farmActionSFX: {fileID: 0}
 --- !u!1 &203844586
 GameObject:
@@ -11072,119 +11072,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3471236021277516104, guid: d8a64761e3d2e504ba8441c5084ecbd9, type: 3}
   m_PrefabInstance: {fileID: 1748141591}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1739827720
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1739827723}
-  - component: {fileID: 1739827722}
-  - component: {fileID: 1739827721}
-  - component: {fileID: 1739827724}
-  - component: {fileID: 2100000100}
-  - component: {fileID: 2100000200}
-  m_Layer: 0
-  m_Name: FarmManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1739827721
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1739827720}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3aa16112c780f074992358e4e73bc52f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmToolDebugInput
-  worldCamera: {fileID: 961739752}
-  farmTileController: {fileID: 1739827722}
-  selectedTool: 0
---- !u!114 &1739827722
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1739827720}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 10c54e8b615a22c47aa2f170b28af438, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FarmTileController
-  groundTilemap: {fileID: 0}
-  farmSoilTilemap: {fileID: 0}
-  tilledTile: {fileID: 11400000, guid: 485298303be5a4b49a8687452d2c1b68, type: 2}
-  wateredTile: {fileID: 11400000, guid: 2951212a07d9ab94b82cbaa45721a9d8, type: 2}
-  restrictToFarmPlot: 1
-  farmPlotOriginCell: {x: -5, y: -4, z: 0}
-  farmPlotWidth: 10
-  farmPlotHeight: 5
-  cropParent: {fileID: 0}
-  cropSortingOrder: 3
-  cropVisualScale: 0.1
-  itemStorageController: {fileID: 337125475}
---- !u!4 &1739827723
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1739827720}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.51855, y: 1.22281, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1739827724
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1739827720}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e560e4407bd14e33a86b02a9daa9152e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CoinManager
-  startingCoins: 5000
-  itemStorageController: {fileID: 337125475}
-  seedCatalog:
-  - {fileID: 11400000, guid: 0f1a2b3c4d5e67890123456789abc201, type: 2}
-  - {fileID: 11400000, guid: 0f1a2b3c4d5e67890123456789abc202, type: 2}
-  - {fileID: 11400000, guid: 7ace39fea920a8948a26d2c357defd05, type: 2}
-  - {fileID: 11400000, guid: 0f1a2b3c4d5e67890123456789abc203, type: 2}
-  - {fileID: 11400000, guid: 0f1a2b3c4d5e67890123456789abc204, type: 2}
-  - {fileID: 11400000, guid: 0f1a2b3c4d5e67890123456789abc205, type: 2}
-  - {fileID: 11400000, guid: 0f1a2b3c4d5e67890123456789abc206, type: 2}
-  fertilizerCatalog:
-  - {fileID: 11400000, guid: a120a00c37974fafb42fc865f66bd1ea, type: 2}
-  - {fileID: 11400000, guid: c340c22e59b94c11b64fe087b88df30c, type: 2}
-  - {fileID: 11400000, guid: d450d33f6ac04d22b75af198c99e041d, type: 2}
-  - {fileID: 11400000, guid: b230b11d48a84b00a53fd976a77ce2fb, type: 2}
-  produceCatalog:
-  - {fileID: 11400000, guid: 0f1a2b3c4d5e67890123456789abc101, type: 2}
-  - {fileID: 11400000, guid: 0f1a2b3c4d5e67890123456789abc102, type: 2}
-  - {fileID: 11400000, guid: 89f6c76c5b3a2b1489567977ac5d1331, type: 2}
-  - {fileID: 11400000, guid: 0f1a2b3c4d5e67890123456789abc103, type: 2}
-  - {fileID: 11400000, guid: 0f1a2b3c4d5e67890123456789abc104, type: 2}
-  - {fileID: 11400000, guid: 0f1a2b3c4d5e67890123456789abc105, type: 2}
-  - {fileID: 11400000, guid: 0f1a2b3c4d5e67890123456789abc106, type: 2}
-  animalCatalog: []
-  currencyUIPrefab: {fileID: 7030180513843089321, guid: 3abff23666b38e046a93561c53b42dab, type: 3}
-  coinText: {fileID: 0}
 --- !u!1001 &1748141591
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12403,70 +12290,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2100000001}
   m_CullTransparentMesh: 1
---- !u!114 &2100000100
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1739827720}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d45f7a4ad8f4ef194f683bc5df8a902, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DemoTrainerMenu
-  itemStorage: {fileID: 337125475}
-  stackAmount: 10
-  tools:
-  - {fileID: 11400000, guid: 1f504c8bc8277014e9a161bd022e46b0, type: 2}
-  - {fileID: 11400000, guid: dfb09e96eeab8dd43ba37b5df1f32206, type: 2}
-  seeds:
-  - {fileID: 11400000, guid: 0f1a2b3c4d5e67890123456789abc201, type: 2}
-  - {fileID: 11400000, guid: 0f1a2b3c4d5e67890123456789abc202, type: 2}
-  - {fileID: 11400000, guid: 7ace39fea920a8948a26d2c357defd05, type: 2}
-  - {fileID: 11400000, guid: 0f1a2b3c4d5e67890123456789abc203, type: 2}
-  - {fileID: 11400000, guid: 0f1a2b3c4d5e67890123456789abc204, type: 2}
-  - {fileID: 11400000, guid: 0f1a2b3c4d5e67890123456789abc205, type: 2}
-  - {fileID: 11400000, guid: 0f1a2b3c4d5e67890123456789abc206, type: 2}
-  fertilizers:
-  - {fileID: 11400000, guid: a120a00c37974fafb42fc865f66bd1ea, type: 2}
-  - {fileID: 11400000, guid: b230b11d48a84b00a53fd976a77ce2fb, type: 2}
-  - {fileID: 11400000, guid: c340c22e59b94c11b64fe087b88df30c, type: 2}
-  - {fileID: 11400000, guid: d450d33f6ac04d22b75af198c99e041d, type: 2}
-  produce: []
-  animalPrefabs: []
-  dragonPrefabs:
-  - {fileID: 2807763752485752277, guid: db4d16ecad58e2a4c96b8682ff5492b6, type: 3}
-  - {fileID: 7276640619303666049, guid: 751e2b3e2c77cd54884c5e365ba9a1f9, type: 3}
-  - {fileID: 6722536972348679319, guid: cf017a59269871147abf4fc36a504752, type: 3}
-  - {fileID: 234862597026909629, guid: 589ebaaedcaf5e349a225a9566537376, type: 3}
-  dummyPrefabs:
-  - {fileID: 6813374509379493490, guid: 972238aee8bd26a4e850e607ef7bf1fa, type: 3}
-  spawnPoint: {fileID: 0}
-  spawnOffset: 1.5
-  monsterPrefabs: []
-  monsterSpawner: {fileID: 0}
-  monsterSpawnDistance: 4
-  animalItems: []
---- !u!114 &2100000200
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1739827720}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 30cff5e18faf4c7cb03c7f8241c3ef4e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PixelFarmShopController
-  coinManager: {fileID: 1739827724}
-  shopPrefab: {fileID: 920000000000000001, guid: 6f1a4d4ce3974c10a766263fe07c2e8b, type: 3}
-  parentCanvas: {fileID: 1021507647}
-  panelSprite: {fileID: 21300000, guid: a5555555555555555555555555555555, type: 3}
-  buttonNormalSprite: {fileID: 21300000, guid: a6666666666666666666666666666666, type: 3}
-  buttonHoverSprite: {fileID: 21300000, guid: a7777777777777777777777777777777, type: 3}
-  toggleKey: 16
 --- !u!50 &2600000001
 Rigidbody2D:
   serializedVersion: 5
@@ -12647,7 +12470,6 @@ SceneRoots:
   m_Roots:
   - {fileID: 961739753}
   - {fileID: 203844589}
-  - {fileID: 1739827723}
   - {fileID: 185138565}
   - {fileID: 1021507648}
   - {fileID: 272321247}

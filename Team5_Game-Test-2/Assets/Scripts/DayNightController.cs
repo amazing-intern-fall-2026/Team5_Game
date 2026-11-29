@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public enum DayNightTimeUnit
 {
@@ -12,6 +13,7 @@ public enum DayNightTimeUnit
 
 public sealed class DayNightController : MonoBehaviour
 {
+    public static DayNightController Instance { get; private set; }
     public event Action<int> DayStarted;
     [Header("Cycle Duration")]
     [SerializeField, Min(0.01f)] private float dayDuration = 8f;
@@ -94,9 +96,18 @@ public sealed class DayNightController : MonoBehaviour
 
     private void Awake()
     {
+        // Ngăn tạo TimeManager trùng khi chuyển Scene
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+
         ResolveReferences();
 
-        // Chỉ khởi tạo thời gian lần đầu tiên
         if (!timeInitialized)
         {
             InitializeStartTime();
@@ -104,7 +115,6 @@ public sealed class DayNightController : MonoBehaviour
         }
 
         CreateClockUIIfNeeded();
-
         ApplyCurrentState();
     }
 
@@ -415,5 +425,29 @@ public sealed class DayNightController : MonoBehaviour
         testDaySeconds = Mathf.Max(0.1f, testDaySeconds);
         testNightSeconds = Mathf.Max(0.1f, testNightSeconds);
         timeScaleMultiplier = Mathf.Max(0f, timeScaleMultiplier);
+    }
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // Tìm Canvas mới trong Scene vừa load
+        uiCanvas = FindFirstObjectByType<Canvas>();
+
+        // UI cũ có thể đã bị Scene trước destroy
+        dayNightUI = null;
+        dayText = null;
+        stateText = null;
+        clockText = null;
+
+        CreateClockUIIfNeeded();
+        ApplyCurrentState();
     }
 }

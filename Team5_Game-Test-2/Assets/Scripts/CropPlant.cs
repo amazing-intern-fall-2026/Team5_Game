@@ -388,6 +388,65 @@ public class CropPlant : MonoBehaviour
         }
     }
 
+
+    /// <summary>
+    /// Creates a snapshot of this crop for Scene transitions.
+    /// </summary>
+    public FarmSaveData.TileData GetSaveData()
+    {
+        return new FarmSaveData.TileData
+        {
+            hasCrop = true,
+            cropData = cropData,
+
+            growthElapsedSeconds = growthElapsedSeconds,
+            currentStage = currentStage,
+
+            fertilizerApplicationCount = fertilizerApplicationCount,
+            mutationRolled = mutationRolled,
+            quality = quality,
+
+            currentHealth = currentHealth,
+            isDying = isDying,
+
+            dotDamagePerSecond = dotDamagePerSecond,
+            dotRemainingSeconds = dotRemainingSeconds,
+            dotTickTimer = dotTickTimer
+        };
+    }
+
+    /// <summary>
+    /// Restores the saved state after Initialize().
+    /// </summary>
+    public void RestoreState(FarmSaveData.TileData data)
+    {
+        if (data == null || cropData == null)
+            return;
+
+        growthElapsedSeconds = Mathf.Clamp(
+            data.growthElapsedSeconds,
+            0f,
+            cropData.TotalGrowthDurationSeconds
+        );
+
+        currentStage = Mathf.Clamp(data.currentStage, 1, 3);
+
+        fertilizerApplicationCount = data.fertilizerApplicationCount;
+        mutationRolled = data.mutationRolled;
+        quality = data.quality;
+
+        currentHealth = Mathf.Clamp(data.currentHealth, 0f, MaxHealth);
+        isDying = data.isDying;
+
+        dotDamagePerSecond = data.dotDamagePerSecond;
+        dotRemainingSeconds = Mathf.Max(0f, data.dotRemainingSeconds);
+        dotTickTimer = Mathf.Max(0f, data.dotTickTimer);
+
+        UpdateGrowthStage();
+        RefreshQualityOverlay();
+        RefreshTint();
+    }
+
     public bool TryHarvest(out ItemData harvestItem, out int amount)
     {
         return TryHarvest(out harvestItem, out amount, out _);
